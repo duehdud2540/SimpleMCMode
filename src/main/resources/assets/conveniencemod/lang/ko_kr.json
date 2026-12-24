@@ -1,0 +1,16 @@
+{
+  "conveniencemod.configuration.title": "편의성모드 설정",
+  "conveniencemod.configuration.section.conveniencemod.common.toml": "편의성모드 설정",
+  "conveniencemod.configuration.section.conveniencemod.common.toml.title": "편의성모드 설정",
+  "message.conveniencemod.mining_mode": "%s: %s",
+  "message.conveniencemod.tool_pickaxe": "곡괭이",
+  "message.conveniencemod.tool_shovel": "삽",
+  "message.conveniencemod.mode_single": "단일 채굴 모드 (1×1)",
+  "message.conveniencemod.mode_multiple": "다중 채굴 모드 (3×3)",
+  "message.conveniencemod.farm_range": "수확 범위: %s × %s",
+  "message.conveniencemod.offhand_seeds": "주 손에 괭이, 보조 손에 씨앗을 들어 주세요.",
+  "message.conveniencemod.aim_soil": "가까운 경작지를 조준해 주세요.",
+  "message.conveniencemod.prepare_soil": "먼저 괭이로 땅을 갈아 주세요. 네더 사마귀는 영혼 모래에 심습니다.",
+  "message.conveniencemod.no_plant_space": "심을 빈자리가 없습니다. 작물에 맞는 바닥과 밝기도 확인해 주세요.",
+  "message.conveniencemod.plant_blocked": "이 위치에는 심을 수 없습니다. 설치 제한을 확인해 주세요."
+}

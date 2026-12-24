@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:function",
+  "function": "conveniencemod:shovel_mode_toggle",
+  "environment": {
+    "type": "minecraft:all_of",
+    "definitions": []
+  },
+  "structure": "conveniencemod:empty",
+  "max_ticks": 40,
+  "sky_access": true
+}

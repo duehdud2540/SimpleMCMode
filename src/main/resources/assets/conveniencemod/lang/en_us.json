@@ -1,0 +1,24 @@
+{
+  "message.conveniencemod.mining_mode": "%s: %s",
+  "message.conveniencemod.tool_pickaxe": "Pickaxe",
+  "message.conveniencemod.tool_shovel": "Shovel",
+  "message.conveniencemod.mode_single": "Single mining (1×1)",
+  "message.conveniencemod.mode_multiple": "Area mining (3×3)",
+  "message.conveniencemod.farm_range": "Harvest area: %s × %s",
+  "message.conveniencemod.offhand_seeds": "Hold a hoe in your main hand and seeds in your offhand.",
+  "message.conveniencemod.aim_soil": "Aim at nearby farmland.",
+  "message.conveniencemod.prepare_soil": "Till the soil first. Nether wart needs soul sand.",
+  "message.conveniencemod.no_plant_space": "No available planting spots. Check the soil and light level.",
+  "message.conveniencemod.plant_blocked": "Planting is blocked here. Check placement restrictions.",
+  "itemGroup.conveniencemod": "편의성모드",
+  "block.conveniencemod.example_block": "Example Block",
+  "item.conveniencemod.example_item": "Example Item",
+
+  "conveniencemod.configuration.title": "편의성모드 Settings",
+  "conveniencemod.configuration.section.conveniencemod.common.toml": "편의성모드 Settings",
+  "conveniencemod.configuration.section.conveniencemod.common.toml.title": "편의성모드 Settings",
+  "conveniencemod.configuration.items": "Item List",
+  "conveniencemod.configuration.logDirtBlock": "Log Dirt Block",
+  "conveniencemod.configuration.magicNumberIntroduction": "Magic Number Text",
+  "conveniencemod.configuration.magicNumber": "Magic Number"
+}
