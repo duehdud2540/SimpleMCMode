@@ -1,4 +1,6 @@
 {
+  "block.conveniencemod.feeding_trough": "여물통",
+  "itemGroup.conveniencemod": "편의성모드",
   "conveniencemod.configuration.title": "편의성모드 설정",
   "conveniencemod.configuration.section.conveniencemod.common.toml": "편의성모드 설정",
   "conveniencemod.configuration.section.conveniencemod.common.toml.title": "편의성모드 설정",

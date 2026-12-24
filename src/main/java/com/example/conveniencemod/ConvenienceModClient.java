@@ -1,6 +1,9 @@
 package com.example.conveniencemod;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.inventory.HopperScreen;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.client.registries.DeferredClientRegister;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
@@ -15,7 +18,10 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 // You can use EventBusSubscriber to automatically register all static methods in the class annotated with @SubscribeEvent
 @EventBusSubscriber(modid = ConvenienceMod.MODID, value = Dist.CLIENT)
 public class ConvenienceModClient {
-    public ConvenienceModClient(ModContainer container) {
+    public ConvenienceModClient(ModContainer container, IEventBus modEventBus) {
+        var screens = new DeferredClientRegister.MenuScreen(ConvenienceMod.MODID);
+        screens.registerScreen(ConvenienceMod.TROUGH_MENU, HopperScreen::new);
+        screens.register(modEventBus);
         // Allows NeoForge to create a config screen for this mod's configs.
         // The config screen is accessed by going to the Mods screen > clicking on your mod > clicking on config.
         // Do not forget to add translations for your config options to the en_us.json file.

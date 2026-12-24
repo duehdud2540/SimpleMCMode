@@ -37,7 +37,7 @@ Minecraft 26.4 / NeoForge 26.4.0.0-beta용입니다. 기존 곡괭이·삽·괭�
 
 ## 빌드와 확인
 
-`./gradlew.bat build`로 빌드합니다. 결과물: `build/libs/conveniencemod-1.0.1.jar`.
+`./gradlew.bat build`를 실행하면 `build/libs/conveniencemod-1.1.0.jar`가 생성됩니다.
 
 Windows 한글 경로에서 Java 실행 인자 파일이 깨지지 않도록 Gradle JVM에 `-Dfile.encoding=COMPAT`을 지정했습니다. Java 소스 컴파일 인코딩은 UTF-8을 유지합니다.
 

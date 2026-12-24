@@ -1,0 +1,135 @@
+{
+	"parent": "minecraft:block/block",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"particle": "#wood",
+		"wood": "minecraft:block/stripped_oak_log"
+	},
+	"elements": [
+		{
+			"name": "2번다리",
+			"from": [14, 0, 0],
+			"to": [16, 2, 2],
+			"rotation": {"angle": 0, "axis": "y", "origin": [14, 0, 0]},
+			"faces": {
+				"north": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"east": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"south": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"west": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"up": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"down": {"uv": [0, 0, 2, 2], "texture": "#wood"}
+			}
+		},
+		{
+			"name": "3번다리",
+			"from": [0, 0, 14],
+			"to": [2, 2, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 0, 14]},
+			"faces": {
+				"north": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"east": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"south": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"west": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"up": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"down": {"uv": [0, 0, 2, 2], "texture": "#wood"}
+			}
+		},
+		{
+			"name": "동쪽벽",
+			"from": [0, 4, 2],
+			"to": [2, 18, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 4, 2]},
+			"faces": {
+				"north": {"uv": [12, 0, 14, 14], "texture": "#wood"},
+				"east": {"uv": [0, 0, 14, 14], "texture": "#wood"},
+				"south": {"uv": [0, 0, 2, 14], "texture": "#wood"},
+				"west": {"uv": [0, 0, 14, 14], "texture": "#wood"},
+				"up": {"uv": [0, 0, 2, 14], "texture": "#wood"},
+				"down": {"uv": [0, 0, 2, 14], "texture": "#wood"}
+			}
+		},
+		{
+			"name": "남쪽벽",
+			"from": [2, 4, 14],
+			"to": [16, 18, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 4, 2]},
+			"faces": {
+				"north": {"uv": [0, 0, 14, 14], "texture": "#wood"},
+				"east": {"uv": [14, 0, 16, 14], "texture": "#wood"},
+				"south": {"uv": [0, 0, 14, 14], "texture": "#wood"},
+				"west": {"uv": [0, 0, 2, 14], "texture": "#wood"},
+				"up": {"uv": [0, 0, 14, 2], "texture": "#wood"},
+				"down": {"uv": [0, 14, 14, 16], "texture": "#wood"}
+			}
+		},
+		{
+			"name": "4번다리",
+			"from": [14, 0, 14],
+			"to": [16, 2, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [14, 0, 14]},
+			"faces": {
+				"north": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"east": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"south": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"west": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"up": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"down": {"uv": [0, 0, 2, 2], "texture": "#wood"}
+			}
+		},
+		{
+			"name": "서쪽벽",
+			"from": [14, 4, 2],
+			"to": [16, 18, 14],
+			"rotation": {"angle": 0, "axis": "y", "origin": [14, 0, 14]},
+			"faces": {
+				"north": {"uv": [0, 0, 2, 14], "texture": "#wood"},
+				"east": {"uv": [4, 0, 16, 14], "texture": "#wood"},
+				"south": {"uv": [0, 0, 2, 14], "texture": "#wood"},
+				"west": {"uv": [0, 0, 12, 14], "texture": "#wood"},
+				"up": {"uv": [0, 0, 2, 12], "texture": "#wood"},
+				"down": {"uv": [0, 4, 2, 16], "texture": "#wood"}
+			}
+		},
+		{
+			"name": "1번다리",
+			"from": [0, 0, 0],
+			"to": [2, 2, 2],
+			"faces": {
+				"north": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"east": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"south": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"west": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"up": {"uv": [0, 0, 2, 2], "texture": "#wood"},
+				"down": {"uv": [0, 0, 2, 2], "texture": "#wood"}
+			}
+		},
+		{
+			"name": "바닥",
+			"from": [0, 2, 0],
+			"to": [16, 4, 16],
+			"rotation": {"angle": 0, "axis": "y", "origin": [-0.1, 2, 0]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 2], "texture": "#wood"},
+				"east": {"uv": [0, 0, 16, 2], "texture": "#wood"},
+				"south": {"uv": [0, 0, 16, 2], "texture": "#wood"},
+				"west": {"uv": [0, 0, 16, 2], "texture": "#wood"},
+				"up": {"uv": [0, 0, 16, 16], "texture": "#wood"},
+				"down": {"uv": [0, 0, 16, 16], "texture": "#wood"}
+			}
+		},
+		{
+			"name": "북쪽벽",
+			"from": [0, 4, 0],
+			"to": [16, 18, 2],
+			"rotation": {"angle": 0, "axis": "y", "origin": [0, 4, 0]},
+			"faces": {
+				"north": {"uv": [0, 0, 16, 14], "texture": "#wood"},
+				"east": {"uv": [0, 0, 2, 14], "texture": "#wood"},
+				"south": {"uv": [0, 0, 16, 14], "texture": "#wood"},
+				"west": {"uv": [0, 0, 2, 14], "texture": "#wood"},
+				"up": {"uv": [0, 0, 16, 2], "texture": "#wood"},
+				"down": {"uv": [0, 0, 16, 2], "texture": "#wood"}
+			}
+		}
+	]
+}

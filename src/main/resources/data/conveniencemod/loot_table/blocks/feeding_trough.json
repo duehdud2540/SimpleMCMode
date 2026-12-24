@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "conveniencemod:feeding_trough",
+          "modifier": {
+            "type": "minecraft:explosion_decay"
+          }
+        }
+      ]
+    }
+  ]
+}

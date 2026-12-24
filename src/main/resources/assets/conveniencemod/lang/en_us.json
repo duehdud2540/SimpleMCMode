@@ -1,4 +1,5 @@
 {
+  "block.conveniencemod.feeding_trough": "Feeding Trough",
   "message.conveniencemod.mining_mode": "%s: %s",
   "message.conveniencemod.tool_pickaxe": "Pickaxe",
   "message.conveniencemod.tool_shovel": "Shovel",

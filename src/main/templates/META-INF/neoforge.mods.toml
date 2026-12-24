@@ -40,7 +40,7 @@ displayName="${mod_name}" #mandatory
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-채굴과 농사를 더 편리하게 해 주는 모드입니다.
+범위 채굴, 파종과 수확, 여물통을 이용한 동물 먹이 주기를 지원합니다.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.

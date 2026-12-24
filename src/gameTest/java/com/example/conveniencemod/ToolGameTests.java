@@ -8,12 +8,15 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.HopperBlockEntity;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -41,11 +44,78 @@ public final class ToolGameTests {
             helper.register(id("shovel_mode_toggle"), h -> miningModeToggle(h, Items.DIAMOND_SHOVEL));
             helper.register(id("mode_preferences"), ToolGameTests::modePreferences);
             helper.register(id("unsupported_mode_toggle"), ToolGameTests::unsupportedModeToggle);
+            helper.register(id("trough_storage"), ToolGameTests::troughStorage);
+            helper.register(id("trough_feeding"), ToolGameTests::troughFeeding);
         });
     }
 
     private static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(ConvenienceMod.MODID, path);
+    }
+
+    private static void troughStorage(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(3, 1, 3);
+        helper.setBlock(pos, ConvenienceMod.FEEDING_TROUGH.get());
+        var trough = helper.getBlockEntity(pos, FeedingTroughBlockEntity.class);
+        FakePlayer player = farmer(helper, GameType.SURVIVAL);
+        var menu = trough.createMenu(1, player.getInventory(), player);
+        ItemStack stone = new ItemStack(Items.STONE);
+        helper.assertTrue(trough.getContainerSize() == 5 && !trough.canPlaceItem(0, stone), "Only five feed slots");
+        helper.assertTrue(!menu.getSlot(0).mayPlace(stone) && menu.getSlot(5).mayPlace(stone), "Filter only the trough");
+        menu.getSlot(5).set(stone);
+        helper.assertTrue(menu.quickMoveStack(player, 5).isEmpty() && trough.isEmpty(), "Reject shift-clicked stone");
+        ItemStack rejected = HopperBlockEntity.addItem(null, trough, stone.copy(), null);
+        helper.assertTrue(rejected.is(Items.STONE) && trough.isEmpty(), "Reject stone from hoppers");
+        for (int i = 0; i < 5; i++) {
+            menu.getSlot(5).set(new ItemStack(Items.WHEAT, 64));
+            menu.quickMoveStack(player, 5);
+            helper.assertTrue(trough.getItem(i).getCount() == 64, "One stack per slot");
+            helper.assertTrue(helper.getBlockState(pos).getValue(FeedingTroughBlock.FILL) == i + 2, "Fill rises with stacks");
+        }
+        trough.clearContent();
+        helper.assertTrue(helper.getBlockState(pos).getValue(FeedingTroughBlock.FILL) == 0, "Empty trough");
+        ItemStack leftover = HopperBlockEntity.addItem(null, trough, new ItemStack(Items.CARROT, 3), null);
+        helper.assertTrue(leftover.isEmpty(), "Accept carrots from hoppers");
+        helper.assertTrue(helper.getBlockState(pos).getValue(FeedingTroughBlock.FILL) == 1, "Partial stack");
+        var registries = helper.getLevel().registryAccess();
+        var saved = trough.saveWithFullMetadata(registries);
+        var restored = BlockEntity.loadStatic(trough.getBlockPos(), trough.getBlockState(), saved, registries);
+        helper.assertTrue(restored instanceof FeedingTroughBlockEntity copy
+                && copy.getItem(0).is(Items.CARROT) && copy.getItem(0).getCount() == 3, "Food persists across reloads");
+        helper.getLevel().destroyBlock(helper.absolutePos(pos), true, null);
+        helper.assertItemEntityCountIs(Items.CARROT, pos, 2, 3);
+        helper.assertItemEntityCountIs(ConvenienceMod.FEEDING_TROUGH_ITEM.get(), pos, 2, 1);
+        helper.succeed();
+    }
+
+    private static void troughFeeding(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(3, 1, 3);
+        helper.setBlock(pos, ConvenienceMod.FEEDING_TROUGH.get());
+        var trough = helper.getBlockEntity(pos, FeedingTroughBlockEntity.class);
+        trough.setItem(0, new ItemStack(Items.WHEAT, 4));
+        trough.setItem(1, new ItemStack(Items.CARROT, 4));
+        var cow = helper.spawnWithNoFreeWill(EntityTypes.COW, 7, 1, 7);
+        var outside = helper.spawnWithNoFreeWill(EntityTypes.COW, 8, 1, 3);
+        var pig = helper.spawnWithNoFreeWill(EntityTypes.PIG, 1, 1, 1);
+        var sheep = helper.spawnWithNoFreeWill(EntityTypes.SHEEP, 1, 1, 5);
+        sheep.setAge(6000);
+        var calf = helper.spawnWithNoFreeWill(EntityTypes.COW, 5, 1, 1);
+        calf.setAge(-24000);
+        var chicken = helper.spawnWithNoFreeWill(EntityTypes.CHICKEN, 5, 1, 5);
+        for (var animal : java.util.List.of(cow, outside, pig, sheep, calf, chicken)) {
+            animal.setNoGravity(true);
+        }
+        helper.runAfterDelay(43, () -> {
+            helper.assertTrue(cow.isInLove() && pig.isInLove(), "Corner and nearby animals must eat");
+            helper.assertTrue(!outside.isInLove() && !sheep.isInLove() && !chicken.isInLove(), "Range, cooldown and diet");
+            helper.assertTrue(calf.isBaby() && calf.getAge() < -23900, "The trough must not accelerate calf growth");
+            helper.assertTrue(trough.getItem(0).getCount() == 3 && trough.getItem(1).getCount() == 3, "Only adults consume food");
+            calf.setAge(0);
+        });
+        helper.runAfterDelay(66, () -> {
+            helper.assertTrue(calf.isInLove() && trough.getItem(0).getCount() == 2, "Feed the calf once it becomes an adult");
+            helper.succeed();
+        });
     }
 
     private static FakePlayer farmer(GameTestHelper helper, GameType mode) {

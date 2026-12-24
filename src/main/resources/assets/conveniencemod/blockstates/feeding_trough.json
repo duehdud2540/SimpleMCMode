@@ -1,0 +1,57 @@
+{
+  "multipart": [
+    {
+      "apply": {
+        "model": "conveniencemod:block/feeding_trough"
+      }
+    },
+    {
+      "when": {
+        "fill": "1"
+      },
+      "apply": {
+        "model": "minecraft:block/composter_contents2"
+      }
+    },
+    {
+      "when": {
+        "fill": "2"
+      },
+      "apply": {
+        "model": "minecraft:block/composter_contents3"
+      }
+    },
+    {
+      "when": {
+        "fill": "3"
+      },
+      "apply": {
+        "model": "minecraft:block/composter_contents4"
+      }
+    },
+    {
+      "when": {
+        "fill": "4"
+      },
+      "apply": {
+        "model": "minecraft:block/composter_contents5"
+      }
+    },
+    {
+      "when": {
+        "fill": "5"
+      },
+      "apply": {
+        "model": "minecraft:block/composter_contents6"
+      }
+    },
+    {
+      "when": {
+        "fill": "6"
+      },
+      "apply": {
+        "model": "minecraft:block/composter_contents7"
+      }
+    }
+  ]
+}

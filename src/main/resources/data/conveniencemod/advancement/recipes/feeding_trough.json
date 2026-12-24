@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_logs": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#minecraft:logs"
+          }
+        ]
+      }
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "conveniencemod:feeding_trough"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "has_logs",
+      "has_recipe"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "conveniencemod:feeding_trough"
+    ]
+  }
+}
