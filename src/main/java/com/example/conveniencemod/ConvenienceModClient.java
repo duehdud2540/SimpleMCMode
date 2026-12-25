@@ -2,9 +2,8 @@ package com.example.conveniencemod;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.inventory.HopperScreen;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.registries.DeferredClientRegister;
 import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -12,6 +11,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.gui.ConfigurationScreen;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 
 // This class will not load on dedicated servers. Accessing client side code from here is safe.
 @Mod(value = ConvenienceMod.MODID, dist = Dist.CLIENT)
@@ -19,7 +19,7 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 @EventBusSubscriber(modid = ConvenienceMod.MODID, value = Dist.CLIENT)
 public class ConvenienceModClient {
     public ConvenienceModClient(ModContainer container, IEventBus modEventBus) {
-        var screens = new DeferredClientRegister.MenuScreen(ConvenienceMod.MODID);
+        var screens = DependentDeferredRegister.createMenuScreens(ConvenienceMod.MODID);
         screens.registerScreen(ConvenienceMod.TROUGH_MENU, HopperScreen::new);
         screens.register(modEventBus);
         // Allows NeoForge to create a config screen for this mod's configs.
