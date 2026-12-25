@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "has_diamond": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:diamond"
+          }
+        ]
+      }
+    },
+    "has_recipe": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipes": "conveniencemod:return_scroll"
+      }
+    }
+  },
+  "requirements": [
+    ["has_diamond", "has_recipe"]
+  ],
+  "rewards": {
+    "recipes": ["conveniencemod:return_scroll"]
+  }
+}

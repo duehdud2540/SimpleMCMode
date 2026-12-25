@@ -54,6 +54,8 @@ public class ConvenienceMod {
     public static final DeferredBlock<FeedingTroughBlock> FEEDING_TROUGH = BLOCKS.registerBlock(
             "feeding_trough", FeedingTroughBlock::new, () -> BlockBehaviour.Properties.ofFullCopy(Blocks.COMPOSTER).noOcclusion());
     public static final DeferredItem<BlockItem> FEEDING_TROUGH_ITEM = ITEMS.registerSimpleBlockItem("feeding_trough", FEEDING_TROUGH);
+    public static final DeferredItem<ReturnScrollItem> RETURN_SCROLL = ITEMS.registerItem(
+            "return_scroll", ReturnScrollItem::new, properties -> properties.stacksTo(1));
     static final DeferredHolder<BlockEntityType<?>, BlockEntityType<FeedingTroughBlockEntity>> TROUGH_ENTITY =
             BLOCK_ENTITIES.register("feeding_trough", () -> new BlockEntityType<>(FeedingTroughBlockEntity::new, FEEDING_TROUGH.get()));
     static final DeferredHolder<MenuType<?>, MenuType<HopperMenu>> TROUGH_MENU =
@@ -75,6 +77,7 @@ public class ConvenienceMod {
             .icon(() -> FEEDING_TROUGH_ITEM.get().getDefaultInstance())
             .displayItems((parameters, output) -> {
                 output.accept(FEEDING_TROUGH_ITEM.get());
+                output.accept(RETURN_SCROLL.get());
                 output.accept(EXAMPLE_ITEM.get());// Add the example item to the tab. For your own tabs, this method is preferred over the event
             }).build());
 
@@ -120,6 +123,9 @@ public class ConvenienceMod {
 
     // Add the example block item to the building blocks tab
     private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.TOOLS_AND_UTILITIES) {
+            event.accept(RETURN_SCROLL.get());
+        }
         if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
             event.accept(FEEDING_TROUGH_ITEM.get());
         }

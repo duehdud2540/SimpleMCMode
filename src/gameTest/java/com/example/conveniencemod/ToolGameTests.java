@@ -1,22 +1,34 @@
 package com.example.conveniencemod;
 
 import com.mojang.authlib.GameProfile;
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import java.util.function.Consumer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.GlobalPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityTypes;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.LodestoneTracker;
+import net.minecraft.world.item.crafting.CraftingInput;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.HopperBlockEntity;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.util.FakePlayer;
@@ -46,11 +58,78 @@ public final class ToolGameTests {
             helper.register(id("unsupported_mode_toggle"), ToolGameTests::unsupportedModeToggle);
             helper.register(id("trough_storage"), ToolGameTests::troughStorage);
             helper.register(id("trough_feeding"), ToolGameTests::troughFeeding);
+            helper.register(id("return_scroll"), ToolGameTests::returnScroll);
         });
     }
 
     private static Identifier id(String path) {
         return Identifier.fromNamespaceAndPath(ConvenienceMod.MODID, path);
+    }
+
+    private static void returnScroll(GameTestHelper helper) {
+        var level = helper.getLevel();
+        CraftingInput input = CraftingInput.of(3, 3, List.of(
+                Items.PAPER, Items.PAPER, Items.PAPER,
+                Items.DIAMOND, Items.DIAMOND, Items.DIAMOND,
+                Items.PAPER, Items.PAPER, Items.PAPER).stream().map(ItemStack::new).toList());
+        var recipe = level.recipeAccess().getRecipeFor(RecipeType.CRAFTING, input, level).orElseThrow();
+        ItemStack scroll = recipe.value().assemble(input);
+        helper.assertTrue(scroll.is(ConvenienceMod.RETURN_SCROLL.get()) && scroll.getCount() == 1
+                && scroll.getMaxStackSize() == 1, "Craft one unstackable return scroll");
+
+        var player = new Player(level, new GameProfile(UUID.randomUUID(), "ScrollTest")) {
+            Component message;
+
+            @Override
+            public GameType gameMode() {
+                return GameType.SURVIVAL;
+            }
+
+            @Override
+            public boolean isClientAuthoritative() {
+                return false;
+            }
+
+            @Override
+            public void sendOverlayMessage(Component message) {
+                this.message = message;
+            }
+        };
+        InteractionHand hand = InteractionHand.MAIN_HAND;
+        player.setItemInHand(hand, scroll);
+        Vec3 start = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(2, 1, 2)));
+        player.setPos(start);
+        helper.assertTrue(scroll.use(level, player, hand) == InteractionResult.FAIL, "Unbound scroll cannot teleport");
+
+        BlockPos stone = new BlockPos(3, 1, 3);
+        helper.setBlock(stone, Blocks.LODESTONE);
+        helper.useBlock(stone, player);
+        Vec3 destination = Vec3.atBottomCenterOf(helper.absolutePos(stone.above()));
+        helper.assertTrue(player.position().equals(start) && scroll.hasFoil(), "Binding must not teleport");
+        player.fallDistance = 20;
+        helper.assertTrue(scroll.use(level, player, hand).consumesAction() && player.position().equals(destination)
+                && player.fallDistance == 0 && scroll.getCount() == 1, "Return safely without consuming the scroll");
+
+        player.setPos(start);
+        helper.setBlock(stone.above(2), Blocks.STONE);
+        helper.assertTrue(scroll.use(level, player, hand) == InteractionResult.FAIL && player.position().equals(start),
+                "Do not teleport into a blocked space");
+        helper.setBlock(stone.above(2), Blocks.AIR);
+        helper.setBlock(stone, Blocks.AIR);
+        helper.assertTrue(scroll.use(level, player, hand) == InteractionResult.FAIL && player.position().equals(start),
+                "Do not teleport to a removed lodestone");
+
+        BlockPos second = stone.east();
+        helper.setBlock(second, Blocks.LODESTONE);
+        GlobalPos otherDimension = GlobalPos.of(Level.NETHER, helper.absolutePos(second));
+        scroll.set(DataComponents.LODESTONE_TRACKER, new LodestoneTracker(Optional.of(otherDimension), true));
+        helper.assertTrue(scroll.use(level, player, hand) == InteractionResult.FAIL && player.position().equals(start)
+                && player.message.getContents().equals(Component.translatable("message.conveniencemod.return_scroll.wrong_dimension").getContents()),
+                "Warn and refuse a different dimension even with a lodestone at matching coordinates");
+        helper.useBlock(second, player);
+        helper.assertTrue(scroll.use(level, player, hand).consumesAction()
+                && player.position().equals(Vec3.atBottomCenterOf(helper.absolutePos(second.above()))), "Rebind and reuse");
+        helper.succeed();
     }
 
     private static void troughStorage(GameTestHelper helper) {

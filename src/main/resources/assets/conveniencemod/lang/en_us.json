@@ -1,5 +1,11 @@
 {
   "block.conveniencemod.feeding_trough": "Feeding Trough",
+  "item.conveniencemod.return_scroll": "Return Scroll",
+  "message.conveniencemod.return_scroll.bound": "Bound to the lodestone. Right-click the air to return.",
+  "message.conveniencemod.return_scroll.unbound": "Right-click a lodestone to set your return point first.",
+  "message.conveniencemod.return_scroll.wrong_dimension": "This scroll is bound to another dimension.",
+  "message.conveniencemod.return_scroll.missing": "The linked lodestone could not be found.",
+  "message.conveniencemod.return_scroll.blocked": "Cannot return. Clear the two blocks above the lodestone.",
   "message.conveniencemod.mining_mode": "%s: %s",
   "message.conveniencemod.tool_pickaxe": "Pickaxe",
   "message.conveniencemod.tool_shovel": "Shovel",

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "DDD",
+    "PPP"
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "D": "minecraft:diamond"
+  },
+  "result": {
+    "id": "conveniencemod:return_scroll",
+    "count": 1
+  }
+}
